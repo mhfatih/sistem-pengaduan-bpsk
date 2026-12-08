@@ -1,0 +1,108 @@
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Sistem desain: modern minimalis, aksen biru navy.
+   Semua warna berupa variabel (R G B) agar bisa dipakai dengan alpha:
+   `bg-accent/10`, `border-line`, dst. Mode gelap menukar nilainya.
+------------------------------------------------------------------- */
+:root {
+  --canvas: 249 250 251;
+  --surface: 255 255 255;
+  --subtle: 243 244 246;
+  --line: 229 231 235;
+  --line-strong: 209 213 219;
+  --ink: 17 24 39;
+  --muted: 107 114 128;
+  --faint: 156 163 175;
+
+  --accent: 37 99 235;
+  --accent-hover: 29 78 216;
+  --accent-soft: 219 234 254;
+  --accent-ink: 29 78 216;
+  --on-accent: 255 255 255;
+
+  --ok: 18 128 92;
+  --ok-soft: 236 253 245;
+  --ok-ink: 6 95 70;
+  --warn: 181 71 8;
+  --warn-soft: 255 247 237;
+  --warn-ink: 146 64 14;
+  --bad: 217 45 32;
+  --bad-soft: 254 242 242;
+  --bad-ink: 153 27 27;
+
+  --shadow: 16 24 40;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: 10 15 28;
+  --surface: 17 24 39;
+  --subtle: 24 33 52;
+  --line: 36 48 73;
+  --line-strong: 52 66 96;
+  --ink: 232 237 245;
+  --muted: 148 163 184;
+  --faint: 100 116 139;
+
+  --accent: 74 120 229;
+  --accent-hover: 96 140 240;
+  --accent-soft: 23 37 84;
+  --accent-ink: 147 180 255;
+  --on-accent: 255 255 255;
+
+  --ok: 52 190 140;
+  --ok-soft: 6 44 34;
+  --ok-ink: 110 231 183;
+  --warn: 245 158 11;
+  --warn-soft: 52 33 6;
+  --warn-ink: 252 211 77;
+  --bad: 248 113 113;
+  --bad-soft: 56 18 22;
+  --bad-ink: 252 165 165;
+
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: theme("fontFamily.sans");
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.22);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.55);
+    outline-offset: 2px;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--faint));
+  }
+  /* Scrollbar tipis di seluruh aplikasi */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgb(var(--line-strong));
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

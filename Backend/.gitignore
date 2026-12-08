@@ -1,0 +1,18 @@
+# Node modules
+node_modules/
+
+# Environment files
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Build/output
+dist/
+build/
+
+# Berkas upload user (KTP, bukti pengaduan, hasil sidang, dll) -- jangan
+# pernah ke-commit, isinya data pribadi orang.
+uploads/

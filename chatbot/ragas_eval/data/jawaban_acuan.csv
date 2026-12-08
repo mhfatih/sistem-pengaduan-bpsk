@@ -1,0 +1,26 @@
+id,jawaban_acuan
+Q31,BPSK menyelesaikan sengketa antara pelaku usaha dan konsumen di luar pengadilan. BPSK dibentuk pemerintah di daerah tingkat II (kabupaten/kota).
+Q32,BPSK menyelesaikan sengketa melalui konsiliasi, mediasi, atau arbitrase.
+Q33,Putusan wajib keluar paling lambat 21 hari kerja setelah gugatan diterima.
+Q34,Keberatan atas putusan diajukan ke pengadilan negeri paling lambat 14 hari kerja setelah menerima pemberitahuan putusan.
+Q35,Pengguna mendaftar di halaman Registrasi dengan nama lengkap, email, serta password dan konfirmasinya (minimal enam karakter). Akun lalu diverifikasi dengan kode OTP yang dikirim ke email.
+Q36,Kode OTP berlaku lima menit. Kirim ulang kode dapat diminta setelah 60 detik.
+Q37,Login memakai email, password, dan kode captcha.
+Q38,Ya. Pengaduan diajukan online lewat akun tanpa harus datang ke kantor.
+Q39,Dokumen pendukung bersifat opsional dan hanya diunggah jika mengadu mewakili konsumen atau dalam keadaan khusus, misalnya surat kuasa.
+Q40,Berkas berformat PDF, JPG, atau PNG dengan ukuran maksimal 5 MB.
+Q41,Bisa. Pihak terlapor boleh lebih dari satu.
+Q42,Jenis kerugian yang dipilih adalah material atau fisik beserta rinciannya.
+Q43,Data pengaduan masih bisa diubah saat berstatus Draf, dan Draf dapat dihapus.
+Q44,Nomor register terbit otomatis setelah pengaduan disetujui admin wilayah, bukan saat pengaduan dikirim.
+Q45,Disetujui berarti pengaduan lolos verifikasi admin wilayah dan nomor register terbit. Setelah itu admin menjadwalkan sidang.
+Q46,Bisa. Pengaduan yang ditolak disertai alasan dari admin; pelapor dapat memperbaiki data lalu mengirim ulang.
+Q47,Tidak bisa. Pengaduan yang dibatalkan dihentikan permanen dan tidak dapat dilanjutkan, tetapi pelapor dapat membuat pengaduan baru dari awal.
+Q48,Setelah perkara berstatus Selesai pelapor dapat mengunduh berkas putusan.
+Q49,Ya. Email notifikasi jadwal sidang dikirim kepada pelapor dan terlapor.
+Q50,Majelis beranggotakan jumlah ganjil paling sedikit tiga orang yang mewakili unsur pemerintah, konsumen, dan pelaku usaha. Ketua majelis berasal dari unsur pemerintah dan majelis dibantu seorang panitera.
+Q51,Kota Tangerang Selatan termasuk wilayah kerja WKP I.
+Q52,Kabupaten Pandeglang termasuk wilayah kerja WKP II.
+Q53,Pengaduan ditangani admin wilayah kerja sesuai kabupaten/kota yang dipilih pelapor.
+Q54,Chatbot dapat membantu menjelaskan layanan, mengecek status pengaduan, dan memberi informasi kantor.
+Q55,Chatbot tidak memberi nasihat atau rekomendasi hukum dan tidak memutuskan sengketa; penyelesaian sengketa lewat mekanisme BPSK.

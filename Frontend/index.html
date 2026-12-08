@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml+png" href="/Logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BPSK Banten</title>
+    <!--
+      CSP defense-in-depth -- gak ada satupun lubang XSS aktif yang ditemukan (gak ada
+      dangerouslySetInnerHTML/eval di seluruh app), ini cuma jaga-jaga kalau suatu saat
+      ada dependency/field baru yang bikin XSS, browser tetep nolak eksekusi/koneksi liar.
+      %VITE_API_URL% disubstitusi Vite pas build (bukan hardcode localhost lagi) --
+      otomatis nyesuaiin ke backend manapun yang diisi di env var VITE_API_URL, baik
+      lokal maupun production, gak perlu diedit manual tiap deploy. Sengaja dikasih
+      trailing slash ("%VITE_API_URL%/") -- CSP treat source yang nyebut path TANPA
+      slash di akhir sebagai exact-match doang (cuma izinin /api persis, bukan
+      /api/apa-aja), jadi tanpa slash semua request ke /api/config, /api/me, dst
+      malah keblokir.
+      frame-src cuma diizinin ke Google Maps (dipakai buat peta lokasi wilayah kerja
+      di halaman Tentang Kami & Detail Region) -- sengaja gak dibuka ke domain lain.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: %VITE_API_URL%/; font-src 'self' data:; connect-src 'self' %VITE_API_URL%/ ws://localhost:5173 https://accounts.google.com/gsi/; frame-src https://www.google.com; object-src 'none'; base-uri 'self';" />
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
