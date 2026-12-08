@@ -9,7 +9,7 @@ Pilih penguji lewat variabel lingkungan RAGAS_PROVIDER (kunci API diisi sendiri 
   openai    (default)  OPENAI_API_KEY      model RAGAS_JUDGE_MODEL (default gpt-4o-mini), embedding text-embedding-3-small
   groq                 GROQ_API_KEY        model RAGAS_JUDGE_MODEL (default openai/gpt-oss-120b)
 Embedding (dipakai answer relevancy): RAGAS_EMBED_PROVIDER = mistral | openai | local (bawaan mengikuti penguji: mistral bila
-penguji mistral, selain itu openai). local = paraphrase-multilingual-MiniLM lewat fastembed, jalan di komputer sendiri.
+penguji mistral, selain itu openai). local = paraphrase-multilingual-mpnet-base-v2 lewat fastembed, jalan di komputer sendiri.
 Opsi: --dry-run hanya menyusun dataset tanpa memanggil model bahasa; --bagian i/n menilai bagian ke-i dari n (untuk batas harian
 paket gratis); --gabung menggabungkan semua bagian menjadi hasil akhir dan ringkasan.
 """
@@ -96,7 +96,7 @@ def buat_embedding(kind):
             def embed_query(self, text):
                 return self.embed_documents([text])[0]
 
-        return EmbeddingLokal(os.getenv("RAGAS_EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
+        return EmbeddingLokal(os.getenv("RAGAS_EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"))
     if kind == "gemini":
         from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
