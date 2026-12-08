@@ -29,6 +29,9 @@ import UpcomingCourtItem from "../components/UpcomingCourtItem";
 import Panel, { EmptyState } from "../components/Panel";
 import { Badge, Button, Card, Page, PageError, PageLoading, Segmented, Avatar, HeroBand, GradientName, cn, CASE_TONE } from "../../../ui";
 
+// Cadangan bila koneksi real-time terputus.
+const FALLBACK_REFRESH_MS = 60000;
+
 const PERIODS = [
   { value: "today", label: "Hari ini" },
   { value: "week", label: "Minggu ini" },
@@ -189,11 +192,29 @@ const StaffDashboard = () => {
 
   const range = getPeriodRange(period, customFrom, customTo);
 
-  const { data: summary, loading: summaryLoading, error } = useFetch(
+  const { data: summary, loading: summaryLoading, error, refreshSilently } = useFetch(
     () => api.getSummary(range.from, range.to, workAreaFilter).then((res) => res?.data || null),
     [range.from, range.to, workAreaFilter],
     { errorPrefix: "Gagal memuat ringkasan dashboard" }
   );
+
+  // Server mengirim sinyal lewat SSE setiap data pengaduan atau sidang berubah, lalu data diambil ulang di belakang layar.
+  useEffect(() => {
+    let timer;
+    const perbarui = () => {
+      clearTimeout(timer);
+      timer = setTimeout(refreshSilently, 300); // beberapa perubahan beruntun cukup diambil sekali
+    };
+    const stream = api.openDashboardStream();
+    stream.addEventListener("changed", perbarui);
+    stream.addEventListener("open", perbarui); // menyusul perubahan yang terlewat saat koneksi putus
+    const id = setInterval(perbarui, FALLBACK_REFRESH_MS);
+    return () => {
+      stream.close();
+      clearInterval(id);
+      clearTimeout(timer);
+    };
+  }, [refreshSilently]);
 
   const isInitialLoading = authLoading || (summaryLoading && !summary);
   if (isInitialLoading) return <PageLoading text="Memuat ringkasan dashboard..." />;

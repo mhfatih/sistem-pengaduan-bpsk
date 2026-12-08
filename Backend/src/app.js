@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { checkDBConnection } from "./config/database.js";
 import { authMiddleware } from "./middlewares/auth.middleware.js";
+import { notifyDashboard } from "./utils/dashboardEvents.js";
 
 import usersRoutes from "./modules/user/route/route.js";
 import authRoutes from "./modules/auth/route/route.js";
@@ -71,6 +72,8 @@ app.get("/api/me", authMiddleware, (req, res) => {
     user: req.user,
   });
 });
+
+app.use(["/api/cases", "/api/case-reported", "/api/courts"], notifyDashboard);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", usersRoutes);
